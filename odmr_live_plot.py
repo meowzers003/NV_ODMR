@@ -12,39 +12,90 @@ import matplotlib.pyplot as plt
 BAUD_RATE = 115200
 OUTPUT_DIR = "odmr_results"
 
-
 def find_teensy_port():
     ports = list(list_ports.comports())
 
     if not ports:
         raise RuntimeError("No serial devices detected.")
 
-    # Prefer a Teensy device if its USB description identifies itself.
+    # 1. Best case: device explicitly identifies itself as Teensy.
     for port in ports:
-        text = f"{port.description} {port.manufacturer or ''}".lower()
+        text = (
+            f"{port.description} "
+            f"{port.manufacturer or ''} "
+            f"{port.product or ''}"
+        ).lower()
 
         if "teensy" in text:
             print(f"Found Teensy: {port.device}")
             return port.device
 
-    # Otherwise prefer ttyACM devices.
+    # 2. Linux fallback: Teensy commonly appears as /dev/ttyACM*.
     for port in ports:
         if "ttyACM" in port.device:
-            print(f"Using serial device: {port.device}")
+            print(f"Using USB serial device: {port.device}")
             return port.device
 
-    # Last resort: use the only available serial device.
-    if len(ports) == 1:
-        print(f"Using serial device: {ports[0].device}")
-        return ports[0].device
+    # 3. Windows fallback:
+    # Teensy may appear simply as "USB Serial Device (COMx)".
+    usb_serial_candidates = []
 
-    print("\nAvailable serial devices:")
     for port in ports:
-        print(f"  {port.device}: {port.description}")
+        description = (port.description or "").lower()
 
-    raise RuntimeError("Could not automatically determine Teensy serial port.")
+        # Ignore Bluetooth virtual COM ports.
+        if "bluetooth" in description:
+            continue
 
+        if "usb serial device" in description or "usb serial" in description:
+            usb_serial_candidates.append(port)
 
+    if len(usb_serial_candidates) == 1:
+        port = usb_serial_candidates[0]
+
+        print(
+            f"Using USB serial device as Teensy: "
+            f"{port.device} ({port.description})"
+        )
+
+        return port.device
+
+    # 4. Last resort: if there is only one non-Bluetooth serial device,
+    # assume that is the Teensy.
+    non_bluetooth_ports = []
+
+    for port in ports:
+        description = (port.description or "").lower()
+
+        if "bluetooth" not in description:
+            non_bluetooth_ports.append(port)
+
+    if len(non_bluetooth_ports) == 1:
+        port = non_bluetooth_ports[0]
+
+        print(
+            f"Using only non-Bluetooth serial device: "
+            f"{port.device} ({port.description})"
+        )
+
+        return port.device
+
+    # 5. Could not determine automatically.
+    print("\nAvailable serial devices:")
+
+    for port in ports:
+        print(
+            f"  {port.device}: {port.description} | "
+            f"Manufacturer: {port.manufacturer or 'Unknown'} | "
+            f"VID: {port.vid} | PID: {port.pid} | "
+            f"Serial: {port.serial_number or 'Unknown'}"
+        )
+
+    raise RuntimeError(
+        "Could not automatically determine Teensy serial port."
+    )
+
+    
 def main():
     port = find_teensy_port()
 
