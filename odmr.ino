@@ -35,7 +35,7 @@ constexpr uint32_t FREQUENCY_SETTLING_DELAY_MS = 20;
 constexpr uint32_t RF_STARTUP_DELAY_MS = 100;
 
 // Run once or continuously repeat.
-constexpr bool REPEAT_SWEEP = false;
+constexpr bool REPEAT_SWEEP = true;
 constexpr uint32_t REPEAT_SWEEP_DELAY_MS = 1000;
 
 // Most ADF4351 development boards use a 25 MHz reference oscillator.
