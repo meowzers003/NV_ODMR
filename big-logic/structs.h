@@ -1,4 +1,3 @@
-// Self-contained accumulators (no external LockInTypes.h needed).
 struct RunningStats {
   uint32_t n = 0;
   double mean = 0, m2 = 0;
