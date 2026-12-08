@@ -1,0 +1,27 @@
+ON folder: 02_Laser_ON_MW_ON_RF_Amp_ON_No_Intentional_Magnet
+OFF folder: 04_Laser_ON_MW_ON_RF_Amp_UNPOWERED
+Focus GHz: [2.866, 2.884]
+Sidebands GHz: [2.866, 2.87] and [2.88, 2.884]
+Reference frequency GHz: 2.875
+Fixed y-axis limits (% or pp): [-0.7, 0.7] for all panels
+Every sweep normalized to its full-sweep mean before independent linear least-squares detrending.
+Display smoothing: Savitzky-Golay window 11, polynomial order 2
+Show individual sweeps: False
+Show SD bands: False
+Any shading = +/-1 sample standard deviation, not a confidence interval.
+Amplifier unpowered != verified zero microwave power. Different acquisition times can cause drift.
+
+ON INPUT FILES
+odmr_paper_cw_20261115_110541.csv
+odmr_paper_cw_20261115_110600.csv
+odmr_paper_cw_20261115_110620.csv
+odmr_paper_cw_20261115_110635.csv
+odmr_paper_cw_20261115_110655.csv
+odmr_paper_cw_20261115_110735.csv
+odmr_paper_cw_20261115_110746.csv
+odmr_paper_cw_20261115_110757.csv
+
+OFF INPUT FILES
+odmr_paper_cw_20261115_112206.csv
+odmr_paper_cw_20261115_112225.csv
+odmr_paper_cw_20261115_112252.csv
