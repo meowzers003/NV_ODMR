@@ -1,5 +1,5 @@
 
-# Room-Temperature NV-Center ODMR Magnetometer
+# Room-Temperature NV-Center ODMR Platform
 
 An independently developed, low-cost experimental platform for optically detected magnetic resonance (ODMR) using nitrogen-vacancy (NV) centers in diamond. This project investigates the practical implementation of room-temperature quantum sensing through microwave excitation, optical interrogation, embedded signal processing, and hardware–software co-design.
 
