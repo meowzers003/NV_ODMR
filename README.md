@@ -11,7 +11,8 @@ The primary objective is to develop a stable and sensitive measurement platform 
   <img src="odmr_smoother_zero-field/clean_wider_overlay.png" width="95%" alt="Experimental CW ODMR response">
 </p>
 
-*Figure 1. Continuous-wave ODMR measurements under powered and unpowered RF amplifier conditions, averaged across eight and three frequency sweeps, respectively. Note that a similar resonance pattern exists even in the control "off" sample. Only the RF amplifier was turned off rather than the entire microwave source thus some small degree of microwave power was reaching the diamond. This was the best alignment perserving method to gain off-control measurement scheme.**Will update with truer off-control measurements as well as magnetic field splitting; stabilizing mechanical fixatures are underway.***
+*Figure 1. Continuous-wave ODMR measurements under powered and unpowered RF amplifier conditions, averaged across eight and three frequency sweeps, respectively. Note that a similar resonance pattern exists even in the control "off" sample.
+Only the RF amplifier was turned off rather than the entire microwave source thus some small degree of microwave power was reaching the diamond. This was the best alignment perserving method to gain off-control measurement scheme. **Will update with truer off-control measurements as well as magnetic field splitting; stabilizing mechanical fixatures are underway.***
 
 A candidate zero-field ODMR resonance was observed near **2.875 GHz**, consistent with the nominal NV-center ground-state zero-field splitting of approximately 2.87 GHz.
 
